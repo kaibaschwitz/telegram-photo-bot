@@ -3,9 +3,12 @@ import httpx
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 from telegram.request import HTTPXRequest
+import os
 
 # --- КОНФИГУРАЦИЯ ---
-BOT_TOKEN = "8761554025:AAHFzx8ZEYBhaJ5xUOA45wZ5TVtOooBGscg"  # 🔴 ЗАМЕНИТЕ НА СВОЙ ТОКЕН!
+BOT_TOKEN = os.environ.get("TELEGRAM_TOKEN")
+if not BOT_TOKEN:
+    raise ValueError("Переменная окружения TELEGRAM_TOKEN не установлена!")
 
 # Настройка SOCKS5-прокси (Tor)
 proxy = httpx.Proxy(url="socks5://127.0.0.1:9050")
